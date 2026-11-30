@@ -1,7 +1,3 @@
-// SHA-256 helper for scanner.py. With no arguments, read binary data from stdin.
-// macOS: c++ -std=c++17 -O2 hash_file.cpp -o hash_file
-// Linux: c++ -std=c++17 -O2 hash_file.cpp -o hash_file $(pkg-config --cflags --libs libcrypto)
-
 #include <array>
 #include <cstdio>
 #include <fstream>
@@ -39,7 +35,7 @@ public:
 
     void update(const char* data, std::streamsize size) {
 #if defined(__APPLE__)
-        // Each call receives at most one 64 KiB chunk.
+      
         const bool ok = CC_SHA256_Update(&context_, data, static_cast<CC_LONG>(size)) == 1;
 #else
         const bool ok = EVP_DigestUpdate(context_.get(), data, static_cast<std::size_t>(size)) == 1;
@@ -91,7 +87,7 @@ void print_hash(std::istream& input) {
     std::cout << '\n';
 }
 
-}  // namespace
+}  
 
 int main(int argc, char* argv[]) {
     if (argc > 2) {
