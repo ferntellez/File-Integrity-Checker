@@ -1,2 +1,4 @@
-# File-Integrity-Checker
-A python program that checks files for malware using SHA256 hashing. It scans files or hashes against a known bad list to detect if a file is malicious or not.
+<img width="1072" height="374" alt="Screenshot 2026-11-30 at 12 11 11 PM" src="https://github.com/user-attachments/assets/c14449ad-3632-443d-8f1c-b3b25bdcc1d7" />
+
+File-Integrity-Checker:
+A command-line tool that scans files and folders for known SHA-256 signatures. It can also save a snapshot of a folder and later report which files were added, changed, or removed. Python handles scanning and reporting, with an optional C++ helper for hashing. The project includes JSON reports, automated tests, and a benchmark that compares the Python and C++ backends.
